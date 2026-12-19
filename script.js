@@ -17,13 +17,19 @@ document.addEventListener('DOMContentLoaded', () => {
         es: {
             title: 'Nike Alphafly Next% - Página de producto',
             description: 'Descubre la nueva colección de zapatillas Nike. Rápidas, ligeras y con el mejor estilo.',
-            navigation: ['Hombres', 'Mujeres', 'Niños', 'Ofertas'],
+            navigation: ['Producto', 'Tallas', 'Detalles', 'Opiniones'],
             cart: 'Carrito',
             rating: '4.8/5 (120 opiniones verificadas)',
             subtitle: 'Diseñadas para romper récords. Velocidad, ligereza y el máximo retorno de energía en cada paso.',
             specs: ['Uso: Competición / Maratón', 'Drop: 8 mm', 'Peso: 210g (Talla 42)', 'Amortiguación: ZoomX + Cápsulas de aire'],
             size: 'Selecciona tu talla (EU)',
             sizeGuide: 'Guía de tallas',
+            sizeGuideTitle: 'Guía de tallas (EU)',
+            sizeGuideClose: 'Cerrar guía de tallas',
+            sizeGuideAvailability: 'Tallas disponibles en esta demo: EU 39, 40, 41, 42 y 43. La talla 44 está agotada en la simulación.',
+            sizeGuideMeasure: 'Mide ambos pies de pie, desde el talón hasta el dedo más largo.',
+            sizeGuideChart: 'Para una compra real, compara la medida del pie más largo con la tabla oficial del fabricante del modelo.',
+            sizeGuideNote: 'La guía y la disponibilidad son orientativas para esta demo; no representan inventario real ni una tabla oficial de equivalencias.',
             color: 'Color disponible',
             colors: ['Gris Claro/Blanco', 'Negro', 'Verde Neón'],
             buy: 'Agregar al carrito',
@@ -61,13 +67,19 @@ document.addEventListener('DOMContentLoaded', () => {
         en: {
             title: 'Nike Alphafly Next% - Product Landing Page',
             description: 'Explore a Nike running shoe product page concept with a responsive design and interactive details.',
-            navigation: ['Men', 'Women', 'Kids', 'Offers'],
+            navigation: ['Product', 'Sizes', 'Details', 'Reviews'],
             cart: 'Cart',
             rating: '4.8/5 (120 verified reviews)',
             subtitle: 'Built to break records. Speed, lightness, and maximum energy return with every stride.',
             specs: ['Use: Racing / Marathon', 'Drop: 8 mm', 'Weight: 210g (Size EU 42)', 'Cushioning: ZoomX + Air units'],
             size: 'Select your size (EU)',
             sizeGuide: 'Size guide',
+            sizeGuideTitle: 'Size guide (EU)',
+            sizeGuideClose: 'Close size guide',
+            sizeGuideAvailability: 'Available demo sizes: EU 39, 40, 41, 42 and 43. Size 44 is unavailable in the simulation.',
+            sizeGuideMeasure: 'Measure both feet while standing, from heel to longest toe.',
+            sizeGuideChart: 'For a real purchase, compare the longer foot measurement with the model manufacturer’s official sizing chart.',
+            sizeGuideNote: 'This guide and availability are illustrative for the demo; they do not represent real inventory or an official conversion chart.',
             color: 'Available colors',
             colors: ['Light Gray/White', 'Black', 'Neon Green'],
             buy: 'Add to cart',
@@ -134,6 +146,12 @@ document.addEventListener('DOMContentLoaded', () => {
         });
         setText('.options-header h3', copy.size);
         setText('.size-guide', copy.sizeGuide);
+        setText('#size-guide-title', copy.sizeGuideTitle);
+        setText('#size-guide-availability', copy.sizeGuideAvailability);
+        setText('#size-guide-measure', copy.sizeGuideMeasure);
+        setText('#size-guide-chart', copy.sizeGuideChart);
+        setText('#size-guide-note', copy.sizeGuideNote);
+        document.querySelector('.size-guide-close').setAttribute('aria-label', copy.sizeGuideClose);
         document.querySelectorAll('.options h3')[1].textContent = copy.color;
         document.querySelectorAll('.color-btn').forEach((button, index) => {
             button.setAttribute('aria-label', copy.colors[index]);
@@ -158,7 +176,7 @@ document.addEventListener('DOMContentLoaded', () => {
         setText('#cart-eyebrow', copy.cartEyebrow);
         setText('#demo-note', copy.demoNote);
         setText('#checkout-button', copy.checkout);
-        document.querySelector('.cart-close').setAttribute('aria-label', copy.closeCart);
+        cartDialog.querySelector('.cart-close').setAttribute('aria-label', copy.closeCart);
         if (cartDialog.open) renderCart();
         languageButtons.forEach(button => {
             const active = button.dataset.lang === language;
@@ -237,8 +255,14 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!cartDialog.open) cartDialog.showModal();
     }
 
+    const guideDialog = document.getElementById('size-guide-dialog');
+    document.querySelector('.size-guide').addEventListener('click', () => guideDialog.showModal());
+    guideDialog.addEventListener('click', event => {
+        if (event.target === guideDialog) guideDialog.close();
+    });
+
     cartTrigger.addEventListener('click', openCart);
-    document.querySelector('.cart-close').addEventListener('click', () => cartDialog.close());
+    cartDialog.querySelector('.cart-close').addEventListener('click', () => cartDialog.close());
     cartDialog.addEventListener('click', event => {
         if (event.target === cartDialog) cartDialog.close();
     });

@@ -4,10 +4,13 @@ A responsive product landing page built as a front-end portfolio project. It pre
 
 > This is an independent UI concept, not an official Nike website or a functioning store. Prices, ratings, reviews, availability, shipping claims, and payment messaging are sample content. The checkout is a front-end simulation; there is no backend, payment processing, or real order.
 
+[View the live demo](https://carlos2024r3223rw.github.io/nike-landing-page/)
+
 ## Features
 
 - Responsive product layout with a shoe image, pricing, specifications, and a prominent call to action.
-- Selectable EU shoe sizes and color swatches; the unavailable size is disabled.
+- Selectable EU shoe sizes, bilingual illustrative sizing guidance, and color swatches; the unavailable size is disabled.
+- Working navigation anchors for the product, sizes, technical details, and reviews.
 - Demo cart with selected size and color, item quantities, subtotal, and a simulated purchase confirmation. No payment details are collected.
 - Expandable product details accordion.
 - EN/ES language switch for the page content and interaction feedback.

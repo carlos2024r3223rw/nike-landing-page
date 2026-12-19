@@ -210,9 +210,41 @@ body {
 }
 
 .size-guide {
+    font: inherit;
     font-size: 0.9rem;
     color: var(--text-secondary);
     text-decoration: underline;
+    background: none;
+    border: 0;
+    cursor: pointer;
+}
+
+.size-guide:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 3px;
+}
+
+#producto, #tallas, #detalles, #opiniones {
+    scroll-margin-top: 110px;
+}
+
+.size-guide-content {
+    padding: 24px 28px;
+    line-height: 1.55;
+}
+
+.size-guide-content ol {
+    padding-left: 1.5rem;
+    margin: 16px 0;
+}
+
+.size-guide-content li + li {
+    margin-top: 8px;
+}
+
+#size-guide-note {
+    color: var(--text-secondary);
+    font-size: 0.85rem;
 }
 
 .size-grid {
