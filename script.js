@@ -43,7 +43,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 'Una placa de fibra de carbono completa proporciona una sensación de propulsión que te ayuda a realizar transiciones suaves en cada zancada. Es el secreto detrás de los récords mundiales.',
                 'La parte superior AtomKnit forma parte de la familia Flyknit. El material se estira, se moldea a la forma del pie y brinda un ajuste ligero y transpirable que absorbe menos sudor.'
             ],
-            reviewTitles: ['Mejores tiempos garantizados', 'Comodidad y Reactividad', 'Muy rápidas pero delicadas'],
+            reviewTitles: ['Una nueva mejor marca', 'Comodidad y Reactividad', 'Muy rápidas pero delicadas'],
             reviews: [
                 'Increíble sensación de propulsión. Logré mi mejor marca personal en la media maratón gracias a estas zapatillas. Se sienten muy ligeras.',
                 'La amortiguación ZoomX es de otro mundo. Sientes que flotas. El único detalle es que hay que acostumbrarse al arco elevado, pero valen cada centavo.',
